@@ -40,6 +40,11 @@ ol{padding-left:20px}
 li{margin-bottom:6px}
 mark{background:#ffd96655;color:inherit;border-radius:3px;padding:0 2px}
 #langToggle{padding:5px 12px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.stimulus{margin:0 0 14px}
+.stimulus a{display:block}
+.stimulus img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.stimulus figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.task{font-size:14px;margin:0 0 8px}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 32px}
 </style>
 </head>
@@ -68,6 +73,11 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 32px}
       <button id="sampleTypical" type="button" data-i18n="btn_typical">Δείγμα τυπικό</button>
       <button id="sampleEmpty" type="button" data-i18n="btn_empty">Δείγμα κενός λόγος</button>
     </div>
+    <p class="task" data-i18n="fig_task">Δείξτε την εικόνα και ζητήστε: «Πείτε μου ό,τι βλέπετε να συμβαίνει». Ηχογραφήστε περίπου ένα λεπτό και επικολλήστε τη μεταγραφή από κάτω.</p>
+    <figure class="stimulus">
+      <a href="assets/cookie-theft.webp" target="_blank" rel="noopener"><img src="assets/cookie-theft.webp" width="1200" height="640" loading="lazy" data-i18n-alt="fig_alt" alt="Κουζίνα: ένα αγόρι σε σκαμνί που γέρνει παίρνει μπισκότα από το ντουλάπι, ένα κορίτσι απλώνει το χέρι, η μητέρα σκουπίζει πιάτο ενώ ο νεροχύτης ξεχειλίζει."></a>
+      <figcaption data-i18n="fig_cap">Cookie Theft — Boston Diagnostic Aphasia Examination (Goodglass, Kaplan &amp; Barresi). Πατήστε για μεγέθυνση.</figcaption>
+    </figure>
     <textarea id="text" data-i18n-ph="ph" placeholder="Επικολλήστε ή γράψτε τη μεταγραφή εδώ…"></textarea>
     <div class="row">
       <span class="muted" id="count">0 λέξεις</span>
@@ -196,6 +206,9 @@ const UI = {
     lead:"Ερευνητική εφαρμογή για τάξη και πιλοτική μελέτη. Μετρά λεξική ποικιλία, αντωνυμίες, κενό λόγο, δισταγμούς και εύρεση λέξης σε μεταγραφή ομιλίας. Δεν εκτιμά αν κάποιος «έχει Alzheimer».",
     notice:"Το NeuroLex δεν διαγιγνώσκει άνοια, Alzheimer ή ήπια γνωστική διαταραχή. Είναι εκπαιδευτικό εργαλείο γλωσσικών δεικτών για νευρογλωσσολογία και ψυχογλωσσολογία.",
     h2_tool:"Μεταγραφή ομιλίας", lbl_lang:"Γλώσσα",
+    fig_task:"Δείξτε την εικόνα και ζητήστε: «Πείτε μου ό,τι βλέπετε να συμβαίνει». Ηχογραφήστε περίπου ένα λεπτό και επικολλήστε τη μεταγραφή από κάτω.",
+    fig_alt:"Κουζίνα: ένα αγόρι σε σκαμνί που γέρνει παίρνει μπισκότα από το ντουλάπι, ένα κορίτσι απλώνει το χέρι, η μητέρα σκουπίζει πιάτο ενώ ο νεροχύτης ξεχειλίζει.",
+    fig_cap:"Cookie Theft — Boston Diagnostic Aphasia Examination (Goodglass, Kaplan & Barresi). Πατήστε για μεγέθυνση.",
     btn_typical:"Δείγμα τυπικό", btn_empty:"Δείγμα κενός λόγος", btn_analyze:"Ανάλυση",
     ph:"Επικολλήστε ή γράψτε τη μεταγραφή εδώ…",
     h2_results:"Αποτελέσματα",
@@ -227,6 +240,9 @@ const UI = {
     lead:"A research application for classroom use and pilot studies. It measures lexical diversity, pronouns, empty speech, hesitations and word-finding in a speech transcript. It does not estimate whether someone “has Alzheimer’s”.",
     notice:"NeuroLex does not diagnose dementia, Alzheimer’s disease or mild cognitive impairment. It is an educational tool for linguistic markers in neurolinguistics and psycholinguistics.",
     h2_tool:"Speech transcript", lbl_lang:"Transcript language",
+    fig_task:"Show the picture and ask: “Tell me everything you see happening.” Record about one minute and paste the transcript below.",
+    fig_alt:"Kitchen: a boy on a tipping stool takes cookies from the cupboard, a girl reaches up, and the mother dries a plate while the sink overflows.",
+    fig_cap:"Cookie Theft — Boston Diagnostic Aphasia Examination (Goodglass, Kaplan & Barresi). Tap to enlarge.",
     btn_typical:"Typical sample", btn_empty:"Empty-speech sample", btn_analyze:"Analyze",
     ph:"Paste or type the transcript here…",
     h2_results:"Results",
@@ -298,6 +314,7 @@ function updateCount(){
 function applyUI(){
   document.documentElement.lang = ui;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.getAttribute("data-i18n-alt")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
   $("langToggle").textContent = t("toggle");
   updateCount();
